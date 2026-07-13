@@ -1,10 +1,18 @@
 <?php
 
+use App\Http\Controllers\Api\AuthController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/test', function () {
     return response()->json([
         'success' => true,
-        'message' => 'TaskFlow API is working'
+        'message' => 'TaskFlow API is working',
     ]);
+});
+
+Route::post('/login', [AuthController::class, 'login']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', [AuthController::class, 'user']);
+    Route::post('/logout', [AuthController::class, 'logout']);
 });
